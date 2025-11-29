@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Teacher Materials Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ====================== Общий стиль ====================== */
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #fdfbff, #ffecf7, #ffe8d9);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* ====================== Шапка ====================== */
+header {
+    background: linear-gradient(90deg, #7b2ff7, #f107a3);
+    padding: 20px;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+nav a {
+    margin-left: 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover { text-decoration: underline; }
+
+/* ====================== Корзина ====================== */
+.cart-icon {
+    font-size: 22px;
+    cursor: pointer;
+    margin-left: 25px;
+    position: relative;
+}
+
+#cartCount {
+    background: #ffdd57;
+    color: #000;
+    padding: 3px 8px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    position: absolute;
+    top: -12px;
+    right: -18px;
+}
+
+/* ====================== Карточки товаров ====================== */
+.products-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.products-section h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.product-title {
+    font-size: 20px;
+    margin: 12px 0 6px;
+    font-weight: 600;
+}
+
+.product-price {
+    font-size: 18px;
+    color: #23d160;
+    font-weight: 700;
+}
+
+.buy-btn {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #7b2ff7;
+    color: white;
+    border: none;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.buy-btn:hover { background: #5d15c3; }
+
+/* ====================== Модальное окно ====================== */
+.modal {
+    position: fixed;
+    display: none;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 150;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    text-align: center;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* ====================== Карусель ====================== */
+.carousel-container {
+    position: relative;
+    margin: 15px 0;
+}
+
+.carousel-image {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #7b2ff7;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+#prevBtn { left: 10px; }
+#nextBtn { right: 10px; }
+
+/* ====================== Панель корзины ====================== */
+.cart-panel {
+    position: fixed;
+    right: -400px;
+    top: 0;
+    width: 350px;
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    padding: 20px;
+    transition: 0.4s ease;
+    z-index: 200;
+}
+
+.cart-panel.open { right: 0; }
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    margin-right: 10px;
+}
+
+.cart-item-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cart-item-price {
+    font-size: 16px;
+    color: #23d160;
+    margin-top: 6px;
+}
+
+.remove-item {
+    color: red;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.cart-total {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #3273dc;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- ======== Шапка ======== -->
+<header>
+    <div class="header-container">
+        <div class="logo">English Teacher Store</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Materials</a>
+            <a href="#">Contacts</a>
+            <div class="cart-icon" id="openCart">
+                🛒 <span id="cartCount">0</span>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ======== Секция товаров ======== -->
+<section class="products-section">
+    <h2>Teaching Materials</h2>
+    <div class="products-grid">
+
+        <!-- Товар 1 -->
+        <div class="product-card" data-title="ABC Flashcards" data-price="$5" data-images='["https://via.placeholder.com/600x400?text=ABC+Flashcards+1","https://via.placeholder.com/600x400?text=ABC+Flashcards+2"]'>
+            <img src="https://via.placeholder.com/600x400?text=ABC+Flashcards+1" alt="">
+            <div class="product-title">ABC Flashcards</div>
+            <div class="product-price">$5</div>
+            <button class="buy-btn open-modal-btn">View</button>
+            <button class="buy-btn add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <!-- Товар 2 -->
+        <div class="product-card" data-title="Grammar Worksheets" data-price="$8" data-images='["https://via.placeholder.com/600x400?text=Grammar+1","https://via.placeholder.com/600x400?text=Grammar+2"]'>
+            <img src="https://via.placeholder.com/600x400?text=Grammar+1" alt="">
+            <div class="product-title">Grammar Worksheets</div>
+            <div class="product-price">$8</div>
+            <button class="buy-btn open-modal-btn">View</button>
+            <button class="buy-btn add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <!-- Можно добавить больше карточек по аналогии -->
+    </div>
+</section>
+
+<!-- ======== Модальное окно ======== -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <div class="carousel-container">
+            <button class="carousel-btn" id="prevBtn">←</button>
+            <img id="carouselImg" class="carousel-image">
+            <button class="carousel-btn" id="nextBtn">→</button>
+        </div>
+        <p id="modalPrice" style="font-size:20px; color:#23d160; font-weight:bold; margin-top:10px;"></p>
+        <button class="buy-btn add-modal-cart-btn">Add to Cart</button>
+    </div>
+</div>
+
+<!-- ======== Панель корзины ======== -->
+<div class="cart-panel" id="cartPanel">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total">Total: <span id="cartTotal">$0</span></div>
+    <button class="checkout-btn" id="checkoutBtn">Checkout</button>
+</div>
+
+<script>
+/* ======= МОДАЛЬНОЕ ОКНО + КАРУСЕЛЬ ======= */
+const modal = document.getElementById("productModal");
+const closeModal = document.querySelector(".close-modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalPrice = document.getElementById("modalPrice");
+const carouselImg = document.getElementById("carouselImg");
+
+let currentImages = [];
+let currentIndex = 0;
+
+closeModal.onclick = () => modal.style.display = "none";
+window.onclick = e => { if(e.target===modal) modal.style.display="none"; }
+
+document.querySelectorAll(".open-modal-btn").forEach(btn=>{
+    btn.addEventListener("click",e=>{
+        e.stopPropagation();
+        const card = btn.closest(".product-card");
+        modalTitle.textContent = card.dataset.title;
+        modalPrice.textContent = card.dataset.price;
+        currentImages = JSON.parse(card.dataset.images);
+        currentIndex = 0;
+        carouselImg.src = currentImages[currentIndex];
+        modal.style.display = "flex";
+    });
+});
+
+document.getElementById("nextBtn").onclick = ()=>{
+    currentIndex=(currentIndex+1)%currentImages.length;
+    carouselImg.src=currentImages[currentIndex];
+};
+
+document.getElementById("prevBtn").onclick = ()=>{
+    currentIndex=(currentIndex-1+currentImages.length)%currentImages.length;
+    carouselImg.src=currentImages[currentIndex];
+};
+
+/* ======= КОРЗИНА ======= */
+let cart = [];
+const cartPanel = document.getElementById("cartPanel");
+const openCart = document.getElementById("openCart");
+const cartItems = document.getElementById("cartItems");
+const cartTotal = document.getElementById("cartTotal");
+const cartCount = document.getElementById("cartCount");
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+openCart.onclick = ()=>cartPanel.classList.add("open");
+window.addEventListener("click",e=>{
+    if(!cartPanel.contains(e.target) && e.target!==openCart){cartPanel.classList.remove("open");}
+});
+
+// Добавление из карточки
+document.querySelectorAll(".add-to-cart-btn").forEach(btn=>{
+    btn.addEventListener("click",e=>{
+        e.stopPropagation();
+        const card = btn.closest(".product-card");
+        addCardToCart(card);
+    });
+});
+
+// Добавление из модалки
+document.querySelector(".add-modal-cart-btn").onclick = ()=>{
+    const title = modalTitle.textContent;
+    const price = modalPrice.textContent;
+    const img = currentImages[0];
+    cart.push({title,price,img});
+    updateCart();
+};
+
+// Функция добавления
+function addCardToCart(card){
+    const title = card.dataset.title;
+    const price = card.dataset.price;
+    const img = card.querySelector("img").src;
+    cart.push({title,price,img});
+    updateCart();
+}
+
+// Обновление корзины
+function updateCart(){
+    cartItems.innerHTML="";
+    let total=0;
+    cart.forEach((item,index)=>{
+        const priceVal = Number(item.price.replace("$",""));
+        total+=priceVal;
+        cartItems.innerHTML+=`
+            <div class="cart-item">
+                <img src="${item.img}">
+                <div>
+                    <div class="cart-item-title">${item.title}</div>
+                    <div class="cart-item-price">${item.price}</div>
+                    <div class="remove-item" onclick="removeFromCart(${index})">Remove</div>
+                </div>
+            </div>
+        `;
+    });
+    cartTotal.textContent="$"+total;
+    cartCount.textContent=cart.length;
+}
+
+// Удаление
+function removeFromCart(index){cart.splice(index,1);updateCart();}
+
+// Checkout
+checkoutBtn.onclick = ()=>{
+    window.location.href="https://your-payment-link.com"; // <--- вставьте свою ссылку
+};
+</script>
+
+</body>
+</html>
